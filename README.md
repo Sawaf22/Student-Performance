@@ -2,43 +2,43 @@
 
 ## Introduction
 In this project, I worked with a student performance dataset containing academic and demographic information about students.
-The main purpose of this analysis is to explore student grades across different subjects, and try to answer two main questions:
-1. How do different factors (such as test preparation, parental education, and lunch type) affect student scores?
-2. Which subjects have the highest and lowest performance levels across student groups?
+The main purpose of this analysis is to explore student scores across different demographic groups, and try to answer two main questions:
+1. How do gender, race/ethnicity, and parental education level relate to student performance?
+2. How are students distributed across different overall performance bands?
 
 ## Dataset
-The dataset contains information about students and their exam results, including:
-- Gender and race/ethnicity group.
+The dataset (`study_performance.csv`) contains records for 1,000 students, including:
+- Gender and race/ethnicity group (`group A` to `group E`).
 - Parental level of education.
-- Lunch type and test preparation course status.
-- Scores in Math, Reading, and Writing.
+- Scores used to calculate overall student performance.
 
 ## Tools Used
 - Microsoft Power BI
-- Power Query (Data Cleaning & Transformation)
 - DAX (Data Analysis Expressions)
 
-## Data Preparation & Modeling
-I started by loading the dataset into Power Query to inspect the columns, check data types, and look for missing or duplicate records.
-To make the analysis easier to visualize, I created a few new columns and measures using DAX:
-- **Total Score:** The sum of Math, Reading, and Writing scores for each student.
-- **Average Score:** The overall average across the three subjects.
-- **Pass/Fail Status:** Classified students based on whether they met the passing threshold.
+## DAX & Dashboard Design
+I loaded the dataset into Power BI, wrote DAX measures and calculated columns to categorize student results, and designed the layout and visuals of the dashboard.
+The main KPIs and DAX calculations shown in the dashboard include:
+- **Total Students:** 1K
+- **Average Overall Scores:** 203.31
+- **High Performers Percentage:** 28.10%
+- **Performance Band:** Categorized students into `High`, `Medium`, and `Low` performance levels.
 
 ## Dashboard Overview & Analysis
-### 1. Impact of Test Preparation and Background Factors
-To answer the first question, I used bar charts and KPI cards to compare average scores based on test preparation status and parental level of education.
-- **Result:** Students who completed the test preparation course achieved higher average scores across all three subjects compared to those who did not.
+### 1. Performance by Gender and Race/Ethnicity
+To answer the first question, I used a pie chart and a donut chart to compare student distribution and average scores across demographic groups.
+- **Result:** Female students represent **53.17%** of the dataset compared to **46.83%** for male students. Across race/ethnicity groups, **Group E** achieved the highest average score (**218.26**), followed by **Group D** (**207.54**), **Group C** (**201.39**), **Group B** (**196.41**), and **Group A** (**188.98**).
 
-### 2. Subject-Level Performance
-For the second question, I compared the average scores and pass rates across Math, Reading, and Writing, broken down by gender and lunch type.
-- **Observation:** Reading and Writing showed higher overall averages than Math, and students with standard lunch plans consistently scored higher than those with free/reduced lunch.
+### 2. Overall Performance & Parental Education Level
+For the second question, I used horizontal bar charts to inspect the overall distribution of performance bands and break them down by parental education level.
+- **Observation:** Most students fall into the **Medium** performance band (over 600 students), followed by **High**, while **Low** represents the smallest group. Across parental education levels, students whose parents hold an **associate's degree** or **some college** make up the largest student counts.
 
 ## Conclusion
-From this dashboard, I found that completing test preparation courses and having standard lunch support have a noticeable positive impact on student performance. Overall, Math remains the most challenging subject compared to Reading and Writing.
+From this dashboard, I found that the overall average score across the 1K students is 203.31, with 28.10% reaching the high performance band. Clear differences appear across race/ethnicity groups, with Group E leading in average score.
 
 ## Future Work
 Some ideas that could make this dashboard better:
-- Add attendance rates and study hours to see their direct correlation with final grades.
-- Include multi-year data to track student progress over different semesters.
-- Build a drill-through page to inspect individual student records in more detail.
+- Add individual subject breakdowns (Math, Reading, and Writing) with interactive slicers.
+- Include test preparation course and lunch type filters to see their effect on performance bands.
+- Add a drill-through page to view individual student details.
+
